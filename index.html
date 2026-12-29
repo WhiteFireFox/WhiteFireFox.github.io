@@ -1,118 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhihao Cao</title>
-  <meta name="description" content="Zhihao Cao — Master student at ETH Zurich. Research in multi-robot systems, cooperative manipulation, and coordination in robotics." />
-  <meta name="author" content="Zhihao Cao" />
-  <meta name="keywords" content="Zhihao Cao, ETH Zurich, Multi-Robot Systems, Cooperative Manipulation, SLAM, Robotics, Research" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Zhihao Cao" />
-  <meta property="og:description" content="Master student at ETH Zurich. Research in multi-robot systems and cooperative manipulation." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zhihaocao.com/" />
-  <meta property="og:image" content="https://zhihaocao.com/assets/site/profile.jpg" />
-
-  <link rel="icon" href="assets/site/favicon.png" type="image/png" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css" />
-  <!-- inline so the theme and the reveal styles apply from the first paint -->
-  <script>
-    (function () {
-      var d = document.documentElement, t = null;
-      d.classList.add("js");
-      try { t = localStorage.getItem("zc-theme"); } catch (e) {}
-      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      d.setAttribute("data-theme", t);
-    })();
+  <meta name="description" content="Zhihao Cao works on robots that work together: legged robots that carry things with people, and teams that build one shared map. Master’s student at ETH Zurich.">
+  <meta name="author" content="Zhihao Cao">
+  <link rel="canonical" href="https://zhihaocao.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zhihao Cao">
+  <meta property="og:description" content="Robots that work together: carrying, mapping and covering ground as a team.">
+  <meta property="og:url" content="https://zhihaocao.com/">
+  <meta property="og:image" content="https://zhihaocao.com/media/zhihao.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Zhihao Cao","url":"https://zhihaocao.com/","image":"https://zhihaocao.com/media/zhihao.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"ETH Zurich"},"sameAs":["https://scholar.google.com/citations?user=wr1bDPoAAAAJ","https://github.com/WhiteFireFox","https://orcid.org/0000-0003-1840-8947","https://www.linkedin.com/in/zhihao-cao-980289285"]}
   </script>
-  <script src="js/main.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="js/three.min.js" defer></script>
+  <script src="js/world.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <noscript><style>.stage, .toy { display: none !important; }</style></noscript>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body data-sky="dawn">
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
-  <nav class="nav" aria-label="Zhihao Cao">
-    <a class="nav-title" href="#top">Zhihao Cao</a>
-    <button class="pill out icon" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></svg>
-    </button>
-    <div class="explore">
-      <button class="pill out" id="exploreBtn" type="button" aria-expanded="false" aria-controls="exploreMenu">Explore</button>
-      <div class="explore-menu" id="exploreMenu" hidden>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#awards">Honors &amp; awards</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#service">Service</a>
-      </div>
-    </div>
-    <a class="pill out hide-sm" href="https://scholar.google.com/citations?user=wr1bDPoAAAAJ&hl=en" target="_blank" rel="noopener">Scholar</a>
-    <a class="pill solid" href="mailto:m.zhihaocao@gmail.com">Contact</a>
+<header class="top">
+  <a class="name" href="#top">Zhihao Cao</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#background">Background</a>
   </nav>
+</header>
+
+<div class="page" id="top">
+  <div class="stage">
+    <canvas role="img" aria-label="A small 3D mountain island. A person, four-legged robots, two humanoids and small aircraft act out the research described next to it."></canvas>
+    <p class="count" aria-hidden="true"></p>
+    <button type="button" class="hold" aria-pressed="false">Pause</button>
+  </div>
 
   <main id="main">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <div class="wrap">
-        <p class="eyebrow rv">Hello, I'm</p>
-        <h1 class="hero-name rv">Zhihao Cao</h1>
-        <p class="hero-sub rv">Multi-robot systems, cooperative manipulation, <br>and interaction &amp; coordination in robotics.</p>
-        <div class="portrait rv">
-          <img src="assets/site/profile.jpg" width="983" height="983" alt="Portrait of Zhihao Cao" fetchpriority="high" />
-        </div>
-        <div class="buy rv">
-          <p>Master Student in Computational Science &amp; Engineering<span>Department of Mathematics, ETH Zürich</span></p>
-          <a class="cta" href="mailto:m.zhihaocao@gmail.com">Email</a>
-        </div>
-        <p class="links rv">
-          <a href="https://scholar.google.com/citations?user=wr1bDPoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">›</span></a>
-          <a href="https://github.com/WhiteFireFox" target="_blank" rel="noopener">GitHub <span aria-hidden="true">›</span></a>
-          <a href="https://orcid.org/0000-0003-1840-8947" target="_blank" rel="noopener">ORCID <span aria-hidden="true">›</span></a>
-          <a href="https://www.linkedin.com/in/zhihao-cao-980289285" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">›</span></a>
-        </p>
+    <section class="hero" data-act="hello" data-sky="dawn">
+      <div class="who">
+        <img class="portrait" src="media/zhihao.jpg" width="900" height="900" fetchpriority="high" alt="Black-and-white portrait of Zhihao Cao in profile, wearing glasses">
+        <h1><span>Zhihao</span> <span>Cao</span></h1>
       </div>
+      <p class="lead">I work on multi-agent embodied intelligence, exploring how robots and humans perceive, understand, and act together in the physical world.</p>
+      <p>I’m a Master’s student in Computational Science and Engineering at ETH Zurich. Previously, I received my Bachelor’s degree from Harbin Institute of Technology, Shenzhen. I work on legged robotics at the <a href="https://rsl.ethz.ch/">Robotic Systems Lab</a> with Marco Hutter, Tianxu An, and Chenhao Li, and on multi-agent mapping at the University of Liverpool with Anh Nguyen and Baoru Huang.</p>
+      <ul class="links">
+        <li><a href="mailto:m.zhihaocao@gmail.com">Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=wr1bDPoAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://github.com/WhiteFireFox">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/zhihao-cao-980289285">LinkedIn</a></li>
+        <li><a href="https://orcid.org/0000-0003-1840-8947">ORCID</a></li>
+      </ul>
     </section>
 
-    <!-- ============ PUBLICATIONS ============ -->
-    <section class="sec band" id="publications">
-      <div class="wrap sec-head headrow">
-        <div>
-          <p class="eyebrow rv">Publications</p>
-          <h2 class="sec-title rv">A collection of my research work.</h2>
-        </div>
-        <a class="lnk rv" href="https://scholar.google.com/citations?user=wr1bDPoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">›</span></a>
-      </div>
+    <section id="research" data-act="carry" data-sky="noon">
+      <h2>Research</h2>
+      <p>My research focuses on multi-agent embodied intelligence, exploring how robots and humans perceive, reason, and collaborate in complex physical environments. I approach this through two interconnected dimensions of understanding: physical and spatial.</p>
 
-      <div class="wrap track pub-track" id="pubTrack">
-        <article class="pub" id="pub-paint">
-          <a class="pub-media" href="https://paint-bot.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/publications/paint.jpg" width="1600" height="900" alt="" loading="lazy" />
-          </a>
-          <div class="pub-body">
-            <p class="pub-venue">RA-L 2026</p>
-            <h3 class="pub-title">PAINT: Partner-Agnostic Intent-Aware Cooperative Transport with Legged Robots</h3>
-            <p class="pub-authors">
-              <span class="me">Zhihao Cao*</span>, Tianxu An*, Chenhao Li, Stelian Coros, Marco Hutter
-            </p>
-            <p class="pub-where">IEEE Robotics and Automation Letters <span class="nw">(RA-L)</span>, 2026</p>
-            <div class="pub-btns">
-              <a class="btn solid" href="https://ieeexplore.ieee.org/document/11675843/" target="_blank" rel="noopener">Paper</a>
-              <a class="btn" href="https://arxiv.org/abs/2604.12852" target="_blank" rel="noopener">arXiv</a>
-              <a class="btn" href="https://paint-bot.github.io/" target="_blank" rel="noopener">Media</a>
-              <button class="btn" type="button" data-bib="bib-paint">BibTeX</button>
-            </div>
-            <pre class="bibsrc" id="bib-paint" hidden>@article{cao2026paint,
+      <h3 class="group" id="physical">Physical Understanding</h3>
+      <p class="about">Understanding how physical systems behave and how robots can manipulate and control them.</p>
+      <ol class="papers" aria-labelledby="physical">
+        <li>
+          <h4><a href="https://doi.org/10.1109/LRA.2026.3730304">PAINT: Partner-Agnostic Intent-Aware Cooperative Transport with Legged Robots</a>&nbsp;<button type="button" class="act toy" data-act="carry" aria-label="Play the animation for PAINT"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>*, Tianxu An*, Chenhao Li, Stelian Coros, Marco Hutter</p>
+          <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2604.12852">arXiv</a> <a href="https://paint-bot.github.io/">Project</a><details><summary>BibTeX</summary><pre tabindex="0">@article{cao2026paint,
   title   = {PAINT: Partner-Agnostic Intent-Aware Cooperative Transport With Legged Robots},
   author  = {Cao, Zhihao and An, Tianxu and Li, Chenhao and Coros, Stelian and Hutter, Marco},
   journal = {IEEE Robotics and Automation Letters},
@@ -121,86 +79,26 @@
   pages   = {12312--12319},
   year    = {2026},
   doi     = {10.1109/LRA.2026.3730304}
-}</pre>
-          </div>
-        </article>
-
-        <article class="pub" id="pub-mags">
-          <a class="pub-media" href="https://mags-slam.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/publications/mags_slam.jpg" width="1280" height="720" alt="" loading="lazy" />
-          </a>
-          <div class="pub-body">
-            <p class="pub-venue">T-ASE 2026</p>
-            <h3 class="pub-title">MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction</h3>
-            <p class="pub-authors">
-              <span class="me">Zhihao Cao*</span>, Qi Shao*, Shuhao Zhai*, Jing Zhang, Anh Nguyen,
-              Hesheng Wang, Baoru Huang
-            </p>
-            <p class="pub-where">IEEE Transactions on Automation Science and Engineering <span class="nw">(T-ASE)</span>, 2026</p>
-            <div class="pub-btns">
-              <a class="btn solid" href="https://ieeexplore.ieee.org/document/11745927" target="_blank" rel="noopener">Paper</a>
-              <a class="btn" href="https://arxiv.org/abs/2605.10760" target="_blank" rel="noopener">arXiv</a>
-              <a class="btn" href="https://mags-slam.github.io/" target="_blank" rel="noopener">Media</a>
-              <a class="btn" href="https://mags-slam.github.io/dataset/" target="_blank" rel="noopener">Data</a>
-              <button class="btn" type="button" data-bib="bib-mags">BibTeX</button>
-            </div>
-            <pre class="bibsrc" id="bib-mags" hidden>@article{cao2026mags,
-  title   = {MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction},
-  author  = {Cao, Zhihao and Shao, Qi and Zhai, Shuhao and Zhang, Jing and Nguyen, Anh and Wang, Hesheng and Huang, Baoru},
-  journal = {IEEE Transactions on Automation Science and Engineering},
-  year    = {2026},
-  doi     = {10.1109/TASE.2026.3746179}
-}</pre>
-          </div>
-        </article>
-
-        <article class="pub" id="pub-mcgs">
-          <a class="pub-media" href="https://zhihao-ethz.github.io/mcgs-slam/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/publications/mcgs_slam.jpg" width="1280" height="720" alt="" loading="lazy" />
-          </a>
-          <div class="pub-body">
-            <p class="pub-venue">ICRA 2026</p>
-            <h3 class="pub-title">MCGS-SLAM: A Multi-Camera SLAM Framework using Gaussian Splatting for High-Fidelity Mapping</h3>
-            <p class="pub-authors">
-              <span class="me">Zhihao Cao</span>, Hanyu Wu, Li Wa Tang, Zizhou Luo, Wei Zhang,
-              Marc Pollefeys, Zihan Zhu, Martin R. Oswald
-            </p>
-            <p class="pub-where">IEEE International Conference on Robotics and Automation (ICRA), 2026</p>
-            <div class="pub-btns">
-              <a class="btn solid" href="https://ieeexplore.ieee.org/abstract/document/11696867" target="_blank" rel="noopener">Paper</a>
-              <a class="btn" href="https://arxiv.org/abs/2509.14191" target="_blank" rel="noopener">arXiv</a>
-              <a class="btn" href="https://zhihao-ethz.github.io/mcgs-slam/" target="_blank" rel="noopener">Media</a>
-              <a class="btn" href="https://github.com/mcgs-slam/mcgs-slam" target="_blank" rel="noopener">Code</a>
-              <button class="btn" type="button" data-bib="bib-mcgs">BibTeX</button>
-            </div>
-            <pre class="bibsrc" id="bib-mcgs" hidden>@article{cao2025mcgs,
-  title   = {MCGS-SLAM: A multi-camera SLAM framework using Gaussian Splatting for high-fidelity mapping},
-  author  = {Cao, Zhihao and Wu, Hanyu and Tang, Li Wa and Luo, Zizhou and Zhang, Wei and Pollefeys, Marc and Zhu, Zihan and Oswald, Martin R},
-  journal = {IEEE International Conference on Robotics and Automation (ICRA)},
-  year    = {2026},
-  doi     = {10.48550/arXiv.2509.14191}
-}</pre>
-          </div>
-        </article>
-
-        <article class="pub" id="pub-lra">
-          <a class="pub-media" href="https://youtu.be/eBqkXWQzoIM" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/publications/rl_mcdpr.jpg" width="1920" height="1080" alt="" loading="lazy" />
-          </a>
-          <div class="pub-body">
-            <p class="pub-venue">RA-L 2023</p>
-            <h3 class="pub-title">Dynamic Obstacle Avoidance for Cable-Driven Parallel Robots with Mobile Bases via Sim-to-Real Reinforcement Learning</h3>
-            <p class="pub-authors">
-              Yuming Liu*, <span class="me">Zhihao Cao*</span>, Hao Xiong,
-              Junfeng Du, Huanhui Cao, Lin Zhang
-            </p>
-            <p class="pub-where">IEEE Robotics and Automation Letters <span class="nw">(RA-L)</span>, 2023</p>
-            <div class="pub-btns">
-              <a class="btn solid" href="https://doi.org/10.1109/LRA.2023.3241801" target="_blank" rel="noopener">Paper</a>
-              <a class="btn" href="https://youtu.be/eBqkXWQzoIM" target="_blank" rel="noopener">Media</a>
-              <button class="btn" type="button" data-bib="bib-lra">BibTeX</button>
-            </div>
-            <pre class="bibsrc" id="bib-lra" hidden>@article{liu2023dynamic,
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://arxiv.org/abs/2611.30312">One Policy, Many Bodies: Cooperative Human-Object Interaction with Heterogeneous Teams</a>&nbsp;<button type="button" class="act toy" data-act="table" aria-label="Play the animation for One Policy, Many Bodies"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>, Tianxu An, Chenhao Li, Chenyangguang Zhang, Stelian Coros, Marco Hutter</p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2611.30312">arXiv</a> <a href="https://morphhoi.github.io/">Project</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{cao2026onepolicy,
+  title         = {One Policy, Many Bodies: Cooperative Human-Object Interaction with Heterogeneous Teams},
+  author        = {Cao, Zhihao and An, Tianxu and Li, Chenhao and Zhang, Chenyangguang and Coros, Stelian and Hutter, Marco},
+  year          = {2026},
+  eprint        = {2611.30312},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://doi.org/10.1109/LRA.2023.3241801">Dynamic Obstacle Avoidance for Cable-Driven Parallel Robots with Mobile Bases via Sim-to-Real Reinforcement Learning</a>&nbsp;<button type="button" class="act toy" data-act="cable" aria-label="Play the animation for Dynamic Obstacle Avoidance"></button></h4>
+          <p class="authors">Yuming Liu*, <b>Zhihao Cao</b>*, Hao Xiong, Junfeng Du, Huanhui Cao, Lin Zhang</p>
+          <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2023</p>
+          <div class="more"><a href="https://youtu.be/GRsL08lmYvA">Video</a><details><summary>BibTeX</summary><pre tabindex="0">@article{liu2023dynamic,
   title     = {Dynamic obstacle avoidance for cable-driven parallel robots with mobile bases via sim-to-real reinforcement learning},
   author    = {Liu, Yuming and Cao, Zhihao and Xiong, Hao and Du, Junfeng and Cao, Huanhui and Zhang, Lin},
   journal   = {IEEE Robotics and Automation Letters},
@@ -210,186 +108,201 @@
   year      = {2023},
   publisher = {IEEE},
   doi       = {10.1109/LRA.2023.3241801}
-}</pre>
+}</pre></details></div>
+        </li>
+      </ol>
+
+      <h3 class="group" id="spatial">Spatial Understanding</h3>
+      <p class="about">Understanding how multiple robots can build shared 3D representations of their environment.</p>
+      <ol class="papers" aria-labelledby="spatial">
+        <li>
+          <h4><a href="https://ieeexplore.ieee.org/abstract/document/11696867">MCGS-SLAM: A Multi-Camera SLAM Framework Using Gaussian Splatting for High-Fidelity Mapping</a>&nbsp;<button type="button" class="act toy" data-act="cameras" aria-label="Play the animation for MCGS-SLAM"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>, Hanyu Wu, Li Wa Tang, Zizhou Luo, Wei Zhang, Marc Pollefeys, Zihan Zhu, Martin R. Oswald</p>
+          <p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2509.14191">arXiv</a> <a href="https://zhihao-ethz.github.io/mcgs-slam/">Project</a> <a href="https://github.com/mcgs-slam/mcgs-slam">Code</a><details><summary>BibTeX</summary><pre tabindex="0">@article{cao2025mcgs,
+  title   = {MCGS-SLAM: A multi-camera SLAM framework using Gaussian Splatting for high-fidelity mapping},
+  author  = {Cao, Zhihao and Wu, Hanyu and Tang, Li Wa and Luo, Zizhou and Zhang, Wei and Pollefeys, Marc and Zhu, Zihan and Oswald, Martin R},
+  journal = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2509.14191}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://arxiv.org/abs/2605.30488">CoMo3R-SLAM: Collaborative Monocular Dense SLAM with Learned 3D Reconstruction Priors for Outdoor Multi-Agent Systems</a>&nbsp;<button type="button" class="act toy" data-act="map" aria-label="Play the animation for CoMo3R-SLAM"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>, Qi Shao, Shuhao Zhai, Feng Tian, Anh Nguyen, Hesheng Wang, Baoru Huang</p>
+          <p class="venue">Under review</p>
+          <div class="more"><a href="https://arxiv.org/abs/2605.30488">arXiv</a> <a href="https://como3r-slam.github.io/">Project</a> <a href="https://github.com/como3r-slam/como3r-slam">Code</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{cao2026como3rslam,
+  title         = {CoMo3R-SLAM: Collaborative Monocular Dense SLAM with Learned 3D Reconstruction Priors for Outdoor Multi-Agent Systems},
+  author        = {Cao, Zhihao and Shao, Qi and Zhai, Shuhao and Tian, Feng and Nguyen, Anh and Wang, Hesheng and Huang, Baoru},
+  year          = {2026},
+  eprint        = {2605.30488},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://ieeexplore.ieee.org/document/11745927">MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction</a>&nbsp;<button type="button" class="act toy" data-act="map" aria-label="Play the animation for MAGS-SLAM"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>*, Qi Shao*, Shuhao Zhai*, Jing Zhang, Anh Nguyen, Hesheng Wang, Baoru Huang</p>
+          <p class="venue">IEEE Transactions on Automation Science and Engineering (T-ASE), 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2605.10760">arXiv</a> <a href="https://mags-slam.github.io/">Project</a> <a href="https://mags-slam.github.io/dataset/">Dataset</a><details><summary>BibTeX</summary><pre tabindex="0">@article{cao2026mags,
+  title   = {MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction},
+  author  = {Cao, Zhihao and Shao, Qi and Zhai, Shuhao and Zhang, Jing and Nguyen, Anh and Wang, Hesheng and Huang, Baoru},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year    = {2026},
+  doi     = {10.1109/TASE.2026.3746179}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4>Geodesic Flow Matching for Multi-Robot Ergodic Coverage on 3D Mesh Surfaces&nbsp;<button type="button" class="act toy" data-act="cover" aria-label="Play the animation for Geodesic Flow Matching"></button></h4>
+          <p class="authors"><b>Zhihao Cao</b>, Xian Li, Yunfan Ren</p>
+          <p class="venue">Under review</p>
+        </li>
+        <li>
+          <h4><a href="https://arxiv.org/abs/2611.22235">CoSphere-SLAM: Multi-Agent Panoramic Gaussian Splatting SLAM with Spherical Loop Closure</a></h4>
+          <p class="authors">Qi Shao, <b>Zhihao Cao</b>, Shuhao Zhai, Taoyu Wu, Zhuoxiao Li, Anh Nguyen, Long Hu, Xianzhi Li, Hong Liang, Liang Li, Baoru Huang</p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2611.22235">arXiv</a> <a href="https://cosphere-slam.github.io/">Project</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{shao2026cosphereslam,
+  title         = {CoSphere-SLAM: Multi-Agent Panoramic Gaussian Splatting SLAM with Spherical Loop Closure},
+  author        = {Shao, Qi and Cao, Zhihao and Zhai, Shuhao and Wu, Taoyu and Li, Zhuoxiao and Nguyen, Anh and Hu, Long and Li, Xianzhi and Liang, Hong and Li, Liang and Huang, Baoru},
+  year          = {2026},
+  eprint        = {2611.22235},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4>SkyColla: Online Collaborative 3D Reconstruction from Monocular UAV Streams</h4>
+          <p class="authors">Taoyu Wu, Zhuoxiao Li, Qi Shao, Yiyi Miao, <b>Zhihao Cao</b>, Shuhao Zhai, Jiaxin Guo, Zhe Tang, Wenzong Ma, Lujia Wang, Baoru Huang, Limin Yu</p>
+          <p class="venue">AAAI 2027</p>
+        </li>
+        <li>
+          <h4>UMMA-SLAM: Uncertainty-Aware Monocular Multi-Agent Gaussian Splatting SLAM in Dynamic Scenes&nbsp;<button type="button" class="act toy" data-act="crowd" aria-label="Play the animation for UMMA-SLAM"></button></h4>
+          <p class="authors">Qi Shao, Taoyu Wu, Mingrui Li, <b>Zhihao Cao</b>, Shuhao Zhai, Haoran Luo, Zhuoxiao Li, Anh Nguyen, Liang Li, Baoru Huang</p>
+          <p class="venue">Under review</p>
+        </li>
+      </ol>
+
+      <h3 class="group" id="other">Other papers</h3>
+      <ol class="papers" aria-labelledby="other">
+        <li>
+          <h4><a href="https://arxiv.org/abs/2611.22244">PhyVGGT: Feed-Forward Articulated Object Reconstruction from Monocular Videos</a></h4>
+          <p class="authors">Qi Shao, <b>Zhihao Cao</b>, Shuhao Zhai, Anh Nguyen, Hong Liang, Liang Li, Baoru Huang</p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2611.22244">arXiv</a> <a href="https://phyvggt.github.io/">Project</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{shao2026phyvggt,
+  title         = {PhyVGGT: Feed-Forward Articulated Object Reconstruction from Monocular Videos},
+  author        = {Shao, Qi and Cao, Zhihao and Zhai, Shuhao and Nguyen, Anh and Liang, Hong and Li, Liang and Huang, Baoru},
+  year          = {2026},
+  eprint        = {2611.22244},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://arxiv.org/abs/2611.25417">MIR-Depth: Multi-Range Refinement for Single-View RGB-D Depth Completion of Transparent Objects</a></h4>
+          <p class="authors">Xinzhe Fu*, Qi Shao*, Yuanfei Xie*, Taoyu Wu, <b>Zhihao Cao</b>, Long Hu, Hong Liang, Xianzhi Li, Anh Nguyen, Baoru Huang, Rongsheng Li</p>
+          <p class="venue">arXiv preprint, 2026</p>
+          <div class="more"><a href="https://arxiv.org/abs/2611.25417">arXiv</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{fu2026mirdepth,
+  title         = {MIR-Depth: Multi-Range Refinement for Single-View RGB-D Depth Completion of Transparent Objects},
+  author        = {Fu, Xinzhe and Shao, Qi and Xie, Yuanfei and Wu, Taoyu and Cao, Zhihao and Hu, Long and Liang, Hong and Li, Xianzhi and Nguyen, Anh and Huang, Baoru and Li, Rongsheng},
+  year          = {2026},
+  eprint        = {2611.25417},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</pre></details></div>
+        </li>
+        <li>
+          <h4><a href="https://arxiv.org/abs/2609.37793">MVG-WAM: Multiple View Geometry-Aware World-Action Modeling for Robotic Manipulation</a></h4>
+          <p class="authors">Wenbo Chen*, Tianfu Li*, Haoxuan Xu*, <b>Zhihao Cao</b>, Zhenghan Chen, Zhengming Zhu, Zizhou Luo, Guosheng Yang, Yuan Liu, Lujia Wang, Wen Chen, Haoang Li</p>
+          <p class="venue">Under review</p>
+          <div class="more"><a href="https://arxiv.org/abs/2609.37793">arXiv</a> <a href="https://bobc-123.github.io/MVG-WAM/">Project</a><details><summary>BibTeX</summary><pre tabindex="0">@misc{chen2026mvgwam,
+  title         = {MVG-WAM: Multiple View Geometry-Aware World-Action Modeling for Robotic Manipulation},
+  author        = {Chen, Wenbo and Li, Tianfu and Xu, Haoxuan and Cao, Zhihao and Chen, Zhenghan and Zhu, Zhengming and Luo, Zizhou and Yang, Guosheng and Liu, Yuan and Wang, Lujia and Chen, Wen and Li, Haoang},
+  year          = {2026},
+  eprint        = {2609.37793},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}</pre></details></div>
+        </li>
+      </ol>
+      <p class="meta">* Equal contribution</p>
+    </section>
+
+    <section id="projects" data-act="fly" data-sky="noon">
+      <h2>Projects</h2>
+      <ul class="projects">
+        <li>
+          <a class="clip light" href="https://zhihaocao.com/blogs/dom/" tabindex="-1" aria-hidden="true"><img src="media/dom.jpg" width="1100" height="570" loading="lazy" alt=""></a>
+          <div>
+            <h3><a href="https://zhihaocao.com/blogs/dom/">Decoding the Belief-to-Control Loop</a></h3>
+            <p>A survey of robots that fold, route, shape and cut deformable objects. 2026</p>
           </div>
-        </article>
-      </div>
-      <div class="pager" data-for="pubTrack" role="group" aria-label="Choose a publication"></div>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="sec clip" id="projects">
-      <div class="wrap sec-head headrow">
-        <h2 class="sec-title rv">Projects.</h2>
-        <a class="lnk rv" href="https://github.com/WhiteFireFox" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">›</span></a>
-      </div>
-      <div class="track ptrack" id="pTrack">
-        <article class="ptile" id="dom-survey">
-          <p class="ptile-sub">Survey · Deformable Object Manipulation · 2026</p>
-          <h3>Decoding the Belief-to-Control Loop</h3>
-          <p class="ptile-desc">Representative deformable object manipulation systems spanning folding, routing, shaping, and cutting, categorised according to their primary contributions to a unified manipulation loop: state and belief estimation, world modelling, decision-making, and reliability.</p>
-          <a class="more" href="blogs/dom/">Explore the website <span aria-hidden="true">›</span></a>
-          <a class="ptile-media" href="blogs/dom/" tabindex="-1" aria-hidden="true">
-            <img src="blogs/dom/teaser.png" width="2136" height="1107" alt="" loading="lazy" />
-          </a>
-        </article>
-
-        <article class="ptile">
-          <p class="ptile-sub">Solving PDEs in Parallel on GPUs · 2024</p>
-          <h3>3D Thermo-mechanical Convection</h3>
-          <p class="ptile-desc">A GPU-parallel solver for 3D thermo-mechanical convection, implemented in Julia with distributed multi-GPU computation.</p>
-          <a class="more" href="https://github.com/WhiteFireFox/ThermalConvection3D.jl" target="_blank" rel="noopener">View the code <span aria-hidden="true">›</span></a>
-          <a class="ptile-media" href="https://github.com/WhiteFireFox/ThermalConvection3D.jl" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <video src="assets/projects/thermal_convection.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
-          </a>
-        </article>
-
-        <article class="ptile">
-          <p class="ptile-sub">AI in the Sciences and Engineering · 2024</p>
-          <h3>Modeling Water Flow on the Sphere with Fourier Neural Operator</h3>
-          <p class="ptile-desc">A Spherical Fourier Neural Operator (SFNO) that learns shallow-water dynamics on the sphere, capturing global flow patterns.</p>
-          <a class="more" href="https://github.com/WhiteFireFox/SFNO_Shallowwater" target="_blank" rel="noopener">View the code <span aria-hidden="true">›</span></a>
-          <a class="ptile-media dark" href="https://github.com/WhiteFireFox/SFNO_Shallowwater" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <video class="cover" src="assets/projects/sfno.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
-          </a>
-        </article>
-
-        <article class="ptile">
-          <p class="ptile-sub">ABU Asia-Pacific Robot Contest · 2021</p>
-          <h3>The 20th ROBOCON</h3>
-          <p class="ptile-desc">The 20th ROBOCON is a robotics competition inspired by the ancient Chinese game Touhu, where each team independently designs robots to score by throwing arrows into pots while balancing accuracy, strategy, and defense.</p>
-          <a class="more" href="https://youtu.be/h0kgPN74DZY" target="_blank" rel="noopener">Watch the video <span aria-hidden="true">›</span></a>
-          <a class="ptile-media" href="https://youtu.be/h0kgPN74DZY" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src="assets/projects/robocon.png" width="5832" height="3280" alt="" loading="lazy" />
-          </a>
-        </article>
-
-        <article class="ptile">
-          <p class="ptile-sub">RC Model Aircraft</p>
-          <h3>Twin-Motor Fixed-Wing Aircraft</h3>
-          <p class="ptile-desc end">A hand-built twin-motor fixed-wing model aircraft with a balsa and carbon-fiber airframe, integrating a flight controller, GPS, and radio link for stabilized flight.</p>
-          <div class="ptile-media" aria-hidden="true">
-            <img src="assets/projects/plane.png" width="1920" height="1080" alt="" loading="lazy" />
+        </li>
+        <li>
+          <div class="clip"><img src="media/plane.jpg" width="960" height="540" loading="lazy" alt="The finished twin-motor model aircraft"></div>
+          <div>
+            <h3>Twin-motor model aircraft</h3>
+            <p>Built by hand from balsa and carbon fibre, with a flight controller, GPS and a radio link.</p>
           </div>
-        </article>
-      </div>
-      <div class="wrap arrows" data-for="pTrack">
-        <button class="arrow" type="button" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <button class="arrow" type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
+        </li>
+        <li>
+          <a class="clip" href="https://youtu.be/h0kgPN74DZY" tabindex="-1" aria-hidden="true"><img src="media/robocon.jpg" width="960" height="540" loading="lazy" alt=""></a>
+          <div>
+            <h3><a href="https://youtu.be/h0kgPN74DZY">ABU Robocon 2021</a></h3>
+            <p>Robots that throw arrows into pots, after the ancient Chinese game Touhu.</p>
+          </div>
+        </li>
+        <li>
+          <div class="clip dark"><video src="media/sfno.mp4" poster="media/sfno.jpg" muted loop playsinline controls preload="none" aria-label="Simulated water flow on a rotating sphere"></video></div>
+          <div>
+            <h3><a href="https://github.com/WhiteFireFox/SFNO_Shallowwater">Water flow on a sphere</a></h3>
+            <p>A spherical Fourier neural operator that learns shallow-water dynamics. 2024</p>
+          </div>
+        </li>
+        <li>
+          <div class="clip light"><video src="media/convection.mp4" poster="media/convection.jpg" muted loop playsinline controls preload="none" aria-label="A hot plume rises through a simulated temperature field"></video></div>
+          <div>
+            <h3><a href="https://github.com/WhiteFireFox/ThermalConvection3D.jl">3D thermo-mechanical convection</a></h3>
+            <p>A solver in Julia that runs on several GPUs at once. 2024</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- ============ EDUCATION ============ -->
-    <section class="sec band" id="education">
-      <div class="wrap">
-        <div class="sec-head"><h2 class="sec-title rv">Education.</h2></div>
-        <div class="duo">
-          <article class="ttile rv">
-            <p class="ttile-k">2023 – Present</p>
-            <h3>ETH Zürich</h3>
-            <p class="ttile-role">M.Sc. in Computational Science and Engineering</p>
-            <p class="ttile-where">Current GPA <b>5.8 / 6.0</b></p>
-            <p class="tags"><span>Multi-Robot Systems</span><span>Interaction &amp; Coordination in Robotics</span></p>
-          </article>
-          <article class="ttile rv">
-            <p class="ttile-k">2019 – 2023</p>
-            <h3>Harbin Institute of Technology, Shenzhen</h3>
-            <p class="ttile-role">B.Eng. in Automation</p>
-            <p class="ttile-where">GPA <b>90.3 / 100</b> · Outstanding Bachelor Degree Graduates</p>
-            <p class="tags"><span>SLAM</span><span>Cable-Driven Parallel Robots</span><span>Reinforcement Learning</span></p>
-          </article>
-        </div>
-      </div>
+    <section id="background" data-act="stroll" data-sky="rose">
+      <h2>Background</h2>
+      <h3 class="group">Research</h3>
+      <dl class="rows">
+        <div><dt>Mar 2026 – now</dt><dd><strong>University of Liverpool</strong><br>Multi-agent systems, SLAM and feed-forward 3D reconstruction, with Anh Nguyen and Baoru Huang.</dd></div>
+        <div><dt>Oct 2025 – now</dt><dd><strong>Robotic Systems Lab, ETH Zurich</strong><br>Legged robots, human-robot interaction and reinforcement learning, with Marco Hutter, Tianxu An and Chenhao Li.</dd></div>
+        <div><dt>Mar – Sep 2025</dt><dd><strong>Computer Vision and Geometry Group, ETH Zurich</strong><br>Multi-camera SLAM and 3D Gaussian Splatting, with Marc Pollefeys, Martin R. Oswald, Zihan Zhu and Wei Zhang.</dd></div>
+        <div><dt>Apr 2022 – Jan 2023</dt><dd><strong>Harbin Institute of Technology</strong><br>Cable-driven parallel robots and reinforcement learning, with Hao Xiong.</dd></div>
+      </dl>
+      <h3 class="group">Education</h3>
+      <dl class="rows">
+        <div><dt>2023 – 2026</dt><dd><strong>MSc in Computational Science and Engineering, ETH Zurich</strong><br>GPA 5.8 out of 6. Thesis: Cooperative Transport with Multi-Robot Teams.</dd></div>
+        <div><dt>2019 – 2023</dt><dd><strong>BEng in Automation, Harbin Institute of Technology, Shenzhen</strong><br>GPA 90.3 out of 100, Outstanding Bachelor Degree Graduate. Thesis: Autonomous Navigation Based on Multi-modal Information.</dd></div>
+      </dl>
+      <h3 class="group">Awards</h3>
+      <dl class="rows">
+        <div><dt>2020, 2021</dt><dd><strong>ABU Robocon, China</strong><br>National first prize and national third prize.</dd></div>
+        <div><dt>2020</dt><dd><strong>Baidu AI Star Plan</strong><br>$20,700 in research and development funding.</dd></div>
+        <div><dt>2020</dt><dd><strong>NXP Cup Intelligent Car Race</strong><br>National second prize.</dd></div>
+      </dl>
+      <h3 class="group">Teaching and service</h3>
+      <dl class="rows">
+        <div><dt>Spring 2025</dt><dd><strong>Teaching assistant, ETH Zurich</strong><br>Advanced Topics in Control: Distributed Systems and Control.</dd></div>
+        <div><dt>Reviewing</dt><dd>RA-L and ICRA.</dd></div>
+        <div><dt>Languages</dt><dd>Cantonese and Mandarin (native), English (fluent).</dd></div>
+      </dl>
     </section>
 
-    <!-- ============ AWARDS ============ -->
-    <section class="sec" id="awards">
-      <div class="wrap">
-        <div class="sec-head"><h2 class="sec-title rv">Honors &amp; awards.</h2></div>
-        <ul class="awards">
-          <li class="award ic-blue rv">
-            <span class="award-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 9.5 12 4.5 2 9.5l10 5 10-5z"/><path d="M6 11.5v5c3.2 2.3 8.8 2.3 12 0v-5M22 9.5v5"/></svg></span>
-            <div>
-              <h3>Outstanding Bachelor Degree Graduates</h3>
-              <p>2023 · Harbin Institute of Technology, Shenzhen</p>
-            </div>
-          </li>
-          <li class="award ic-orange rv">
-            <span class="award-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.75 5.6 6.15.9-4.45 4.35 1.05 6.1L12 17.05 6.5 19.95l1.05-6.1L3.1 9.5l6.15-.9z"/></svg></span>
-            <div>
-              <h3>Baidu AI Star Plan</h3>
-              <p>2020 · Baidu Inc., Beijing</p>
-            </div>
-          </li>
-          <li class="award ic-gold rv">
-            <span class="award-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5.5h2.5V7a3 3 0 0 1-3 3M7 5.5H4.5V7a3 3 0 0 0 3 3M12 14v4M8 20h8"/></svg></span>
-            <div>
-              <h3>ABU Asia-Pacific Robot Contest (ABU Robocon)</h3>
-              <p>2020 · National-level <b>First Prize</b></p>
-            </div>
-          </li>
-          <li class="award ic-silver rv">
-            <span class="award-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M9.2 10.2 6.5 3.5h3.8l1.7 3.6 1.7-3.6h3.8l-2.7 6.7"/></svg></span>
-            <div>
-              <h3>NXP Cup National University Students Intelligent Car Race</h3>
-              <p>2020 · National-level <b>Second Prize</b></p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ TEACHING & SERVICE ============ -->
-    <section class="sec band" id="more">
-      <div class="wrap">
-        <div class="sec-head"><h2 class="sec-title rv">Teaching &amp; service.</h2></div>
-        <div class="duo">
-          <article class="ttile rv" id="teaching">
-            <p class="ttile-k">Teaching · Spring 2025</p>
-            <h3>Advanced Topics in Control: Distributed Systems and Control</h3>
-            <p class="ttile-role">Teaching Assistant</p>
-            <p class="ttile-where">Institut für Automatik, ETH Zürich</p>
-            <p class="tags"><span>Control</span><span>Multi-Robot Systems</span></p>
-          </article>
-          <article class="ttile rv" id="service">
-            <p class="ttile-k">Service</p>
-            <h3>Reviewer</h3>
-            <ul class="svc">
-              <li>IEEE Robotics and Automation Letters (RA-L)</li>
-              <li>IEEE International Conference on Robotics and Automation (ICRA)</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+    <footer data-act="rest" data-sky="night">
+      <h2>Working on something similar? Write to me.</h2>
+      <p class="mail"><a href="mailto:m.zhihaocao@gmail.com">m.zhihaocao@gmail.com</a></p>
+      <p class="meta">Zurich, Switzerland. Updated December 2026.</p>
+      <p class="meta">Design inspired by <a href="https://kaixqu.github.io/">Kaixian Qu</a>. Powered by <a href="https://claude.com/">Claude</a>.</p>
+    </footer>
   </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="foot">
-    <div class="wrap">
-      <div class="foot-top">
-        <span class="foot-name">Zhihao Cao</span>
-        <span>Zürich, Switzerland</span>
-      </div>
-      <p class="foot-links">
-        <a href="mailto:m.zhihaocao@gmail.com">Email</a>
-        <a href="https://scholar.google.com/citations?user=wr1bDPoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://github.com/WhiteFireFox" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://orcid.org/0000-0003-1840-8947" target="_blank" rel="noopener">ORCID</a>
-        <a href="https://www.linkedin.com/in/zhihao-cao-980289285" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
-      <p class="foot-copy">© <span id="year">2026</span> Zhihao Cao · Last updated June 2026</p>
-    </div>
-  </footer>
-
-  <!-- BibTeX sheet -->
-  <dialog class="sheet" id="bibSheet" aria-labelledby="bibTitle">
-    <div class="sheet-head">
-      <h2 id="bibTitle">BibTeX</h2>
-      <button class="pill out" id="bibCopy" type="button">Copy</button>
-      <button class="xbtn" id="bibClose" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    </div>
-    <pre id="bibOut"></pre>
-  </dialog>
+</div>
 </body>
 </html>
