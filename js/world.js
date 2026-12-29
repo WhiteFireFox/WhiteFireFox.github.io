@@ -240,7 +240,7 @@
     var g = new T.ExtrudeGeometry(s, { depth: depth - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 4 }); g.translate(0, 0, b - depth / 2); return g.rotateY(TAU / 4);
   }
   function Humanoid(o) {
-    var root = new T.Group(), g = new T.Group(), top = new T.Group(), TALL = 1.135, me = { root: root, x: 0, z: 0, a: 0, v: 0, phase: 0, wave: 0, hold: null, back: false }; g.scale.setScalar(TALL); root.add(g); g.add(top);   // hold: where the left and the right hand go
+    var root = new T.Group(), g = new T.Group(), top = new T.Group(), TALL = 1.135, me = { root: root, x: 0, z: 0, a: 0, v: 0, phase: 0, wave: 0, sit: 0, hold: null, back: false }; g.scale.setScalar(TALL); root.add(g); g.add(top);   // hold: where the left and the right hand go
     var legs = [-1, 1].map(function (s) {
       add(g, ball, o.dark, 0, o.hip, s * (o.stance - 0.03)).scale.setScalar(0.062);
       return { s: s, a: add(g, shell(o.thighs), o.skin), b: add(g, shell(o.shins), o.skin), knee: add(g, new T.CylinderGeometry(o.knee, o.knee, 0.115, 18).rotateX(TAU / 4), o.dark), heel: add(g, ball, o.dark), shoe: add(g, rbox(0.2, 0.055, 0.082, 0.026), o.dark) };
@@ -252,19 +252,19 @@
     });
     o.build(g, top);
     me.eye = frustum(COL[3]); me.eye.position.set(0.08, 1.22, 0); top.add(me.eye);
-    me.put = function (x, z, a) { me.x = x; me.z = z; me.a = a; me.v = me.wave = 0; me.hold = null; me.back = false; };
+    me.put = function (x, z, a) { me.x = x; me.z = z; me.a = a; me.v = me.wave = me.sit = 0; me.hold = null; me.back = false; };
     me.move = function (x, z, a, dt) { if (dt > 0) me.v = mix(me.v, Math.hypot(x - me.x, z - me.z) / dt, ease(10, dt)); me.x = x; me.z = z; me.a = a; };
     me.update = function (dt, t) {
-      me.phase += me.v * dt * (me.back ? -4.6 : 4.6); var amp = clamp(me.v, 0, 1), low = amp * (0.05 - 0.014 * Math.abs(Math.sin(me.phase))); g.position.y = -low * TALL;
+      me.phase += me.v * dt * (me.back ? -4.6 : 4.6); var amp = clamp(me.v, 0, 1), low = amp * (0.05 - 0.014 * Math.abs(Math.sin(me.phase))) + me.sit * (o.hip - 0.41); g.position.y = -low * TALL;
       legs.forEach(function (l) {
-        var f = me.phase + (l.s > 0 ? Math.PI : 0); S.set(0, o.hip, l.s * o.stance); Q.set(-0.01 + Math.sin(f) * 0.2 * amp, 0.1 + low + Math.max(0, Math.cos(f)) * 0.07 * amp, l.s * (o.stance + 0.025));
+        var f = me.phase + (l.s > 0 ? Math.PI : 0); S.set(0, o.hip, l.s * o.stance); Q.set(-0.01 + Math.sin(f) * 0.2 * amp + me.sit * (o.thigh + 0.03), 0.1 + low + Math.max(0, Math.cos(f)) * 0.07 * amp, l.s * (o.stance + 0.025));
         joint(S, Q, o.thigh, o.shin, V(1, 0, 0), J); between(l.a, S, J, 1); between(l.b, J, Q, 1); l.knee.position.copy(J); l.heel.position.copy(Q); l.heel.scale.setScalar(0.036); l.shoe.position.set(Q.x + 0.035, Q.y - 0.07, Q.z);
       });
       root.position.set(me.x, 0, me.z); root.rotation.y = -me.a; top.rotation.y = o.turn && !me.hold ? o.turn * Math.sin(t * 0.8) : 0; top.position.y = 0.004 * Math.sin(t * 1.7);
       arms.forEach(function (m) {
         S.set(0, o.shoulder, m.s * o.reach);
         if (me.hold) { var q = me.hold[m.s > 0 ? 1 : 0], dx = (q.x - me.x) / TALL, dz = (q.z - me.z) / TALL, c = Math.cos(me.a), n = Math.sin(me.a); P.set(dx * c + dz * n, (q.y - g.position.y) / TALL - top.position.y, dz * c - dx * n); }
-        else if (m.s > 0 && me.wave) P.set(0.1, o.shoulder + 0.2, o.reach + 0.16 + Math.sin(t * 6) * 0.07); else P.set(0.09 - Math.sin(me.phase + (m.s > 0 ? Math.PI : 0)) * 0.15 * amp, o.shoulder - 0.36 + 0.03 * amp, m.s * (o.reach + 0.07));
+        else if (m.s > 0 && me.wave) P.set(0.1, o.shoulder + 0.2, o.reach + 0.16 + Math.sin(t * 6) * 0.07); else if (me.sit) P.set(o.thigh * 0.72, o.hip + 0.1, m.s * o.stance * 1.15); else P.set(0.09 - Math.sin(me.phase + (m.s > 0 ? Math.PI : 0)) * 0.15 * amp, o.shoulder - 0.36 + 0.03 * amp, m.s * (o.reach + 0.07));
         m.at.lerp(P, me.hold ? 1 : ease(12, dt)); joint(S, m.at, 0.2, 0.21, V(-0.8, -0.5, m.s * 0.5), J);
         between(m.a, S, J, 1); between(m.b, J, m.at, 1); m.j.position.copy(J); m.j.scale.setScalar(0.042); m.h.quaternion.copy(m.b.quaternion); m.h.position.copy(m.at).addScaledVector(tmp.subVectors(m.at, J).normalize(), 0.045);
       });
@@ -360,10 +360,11 @@
     var me = thing(g); me.p = V(0, 0, 0); me.a = 0; me.eye = frustum(COL[2]); me.eye.rotation.z = -0.65; g.add(me.eye);
     me.put = me.move = function (p, a) { me.p.copy(p); me.a = a; g.position.copy(p); g.rotation.set(-0.3, -a, 0, 'YXZ'); }; return me;
   })();
+  var RING = 1.5 * Math.PI - 0.42;   // the five around the fire sit a fifth of a circle apart; this is the direction of the one at the back, seen from the camera
   var fire = (function () {
     var g = new T.Group(), log = paint(0x6b4a30), flames = [0xff8a1f, 0xffc21f, 0xffe98a].map(function (c, i) { var m = add(g, new T.ConeGeometry(0.26 - i * 0.075, 0.75 - i * 0.18, 8), new T.MeshBasicMaterial({ color: c }), 0, 0.42 - i * 0.05, i * 0.1); m.castShadow = false; return m; });
     for (var i = 0; i < 5; i++) { var l = add(g, rod, log); between(l, V(Math.cos(i * 1.257) * 0.42, 0.05, Math.sin(i * 1.257) * 0.42), V(0, 0.3, 0), 0.06); }
-    var seat = add(g, rod, log); between(seat, V(-1.75, 0.2, 0.55), V(-1.35, 0.2, -0.75), 0.19);
+    [-1, 0, 1].forEach(function (k) { var a = RING + k * TAU / 5, c = Math.cos(a), n = Math.sin(a); between(add(g, rod, log), V(c * 1.65 - n * 0.6, 0.2, n * 1.65 + c * 0.6), V(c * 1.65 + n * 0.6, 0.2, n * 1.65 - c * 0.6), 0.19); });   // seats
     var glow = new T.PointLight(0xff9a3c, 0, 11, 1.6); glow.position.y = 1.1; g.add(glow);
     return thing(g, function (dt, t) { flames.forEach(function (f, i) { f.scale.y = 1 + 0.2 * Math.sin(t * 9 + i * 2) + 0.1 * Math.sin(t * 17 + i); }); glow.intensity = 26 + 4 * Math.sin(t * 11) + 3 * Math.sin(t * 23); });
   })();
@@ -665,7 +666,12 @@
   };
   var rest = {
     night: 1, view: { t: [0.6, 0.9, 1.2], az: 0.42, el: 0.45, fit: 7.2 },
-    enter: function () { fire.show = person.show = true; fire.root.position.set(1.2, 0, 2.6); person.put(-0.35, 2.5, 0.05); person.sit = 1; dogs[0].put(1.4, 4.7, -1.7); dogs[1].put(3.3, 3.1, -2.8); dogs[2].put(2.2, 0.8, 2.2); dogs.forEach(function (d) { d.show = true; d.rest = 1; d.put(d.x, d.z, d.a); d.rest = 1; }); },
+    enter: function () {   // around the fire, evenly: ALMA, the person, G1 (waving), PM01 (warming its hands) and ANYmal (no arm); the open side faces the camera
+      var F = V(1.2, 0, 2.6); fire.root.position.copy(F);
+      [dogs[0], person, g1, pm01, dogs[1]].forEach(function (o, i) { var a = RING + (i - 2) * TAU / 5, r = i % 4 ? 1.65 : 2.05; o.put(F.x + r * Math.cos(a), F.z + r * Math.sin(a), a + Math.PI); o.show = true; }); fire.show = true;
+      person.sit = g1.sit = pm01.sit = g1.wave = 1; dogs[1].bare = true; dogs[0].rest = dogs[1].rest = 1;
+      var c = Math.cos(pm01.a), s = Math.sin(pm01.a); pm01.hold = [-1, 1].map(function (k) { return V(pm01.x + c * 0.44 - s * k * 0.15, 0.78, pm01.z + s * 0.44 + c * k * 0.15); });
+    },
     update: function () { text(''); }
   };
   var scenes = { hello: hello, carry: null, table: null, map: mapping('map'), cameras: mapping('cameras'), crowd: crowd, cover: cover, cable: cable, stroll: null, fly: fly, rest: rest };

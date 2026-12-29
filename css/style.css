@@ -107,6 +107,7 @@ figcaption { margin-top: .6rem; }
 .rows dt { color: var(--soft); }
 .rows dd { margin: 0; }
 .rows strong { font-weight: 680; }
+footer h2 { text-wrap: wrap; }   /* fills each line, balanced lines leave the right side empty */
 .mail { font-size: clamp(1.15rem, 5vw, 1.5rem); font-weight: 650; }
 
 @media (max-width: 75rem) { .page { grid-template-columns: minmax(0, 50%) minmax(0, 1fr); } }
